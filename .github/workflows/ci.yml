@@ -77,7 +77,9 @@ jobs:
         run: uv run pytest --nbmake notebooks -p no:cacheprovider
 
   web:
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to 26.04, which the pinned Playwright cannot install
+    # Chromium on. Stay on 24.04 until Playwright is upgraded.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: web
